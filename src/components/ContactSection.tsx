@@ -6,14 +6,23 @@ import { Container } from "./Container";
 import { Reveal } from "./Reveal";
 import { SITE_CONFIG } from "@/data/restaurants";
 
+const CALL_TIME_SLOTS = [
+  "Morning (9:00 AM – 12:00 PM)",
+  "Afternoon (12:00 PM – 4:00 PM)",
+  "Evening (4:00 PM – 7:00 PM)",
+  "Flexible / Anytime",
+];
+
 export function ContactSection({
   preselectedFocus,
 }: {
   preselectedFocus?: string;
 }) {
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [restaurantName, setRestaurantName] = useState("");
-  const [email, setEmail] = useState("");
+  const [location, setLocation] = useState("");
+  const [preferredTime, setPreferredTime] = useState(CALL_TIME_SLOTS[1]);
   const [notes, setNotes] = useState("");
   const [submittedBrief, setSubmittedBrief] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -21,7 +30,7 @@ export function ContactSection({
   useEffect(() => {
     if (!preselectedFocus) return;
     setNotes((prev) => {
-      const refNote = `Focus: ${preselectedFocus}`;
+      const refNote = `Topic: ${preselectedFocus}`;
       return prev.includes(refNote) ? prev : prev ? `${refNote}\n${prev}` : refNote;
     });
   }, [preselectedFocus]);
@@ -29,9 +38,11 @@ export function ContactSection({
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formatted = [
-      `Restaurant: ${restaurantName.trim()}`,
+      `Call Request — ${restaurantName.trim()}`,
       `Name: ${name.trim()}`,
-      `Email: ${email.trim()}`,
+      `Phone: ${phone.trim()}`,
+      `Location: ${location.trim()}`,
+      `Preferred Call Time: ${preferredTime}`,
       notes.trim() ? `Notes:\n${notes.trim()}` : "",
     ]
       .filter(Boolean)
@@ -43,7 +54,7 @@ export function ContactSection({
 
   const mailtoHref = submittedBrief
     ? `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
-        `Restaurant Website Inquiry — ${restaurantName || "New Project"}`,
+        `Call Request — ${restaurantName || "Restaurant Website"}`,
       )}&body=${encodeURIComponent(submittedBrief)}`
     : `mailto:${SITE_CONFIG.email}`;
 
@@ -64,12 +75,13 @@ export function ContactSection({
         <Reveal>
           <div className="grid gap-14 md:grid-cols-[5fr_7fr] md:items-start">
             <div>
-              <p className="eyebrow mb-4">/// Start A Project</p>
+              <p className="eyebrow mb-4">/// Request A Call</p>
               <h2 className="section-title text-ink">
-                Ready for your restaurant&apos;s new site?
+                Schedule a quick call for your restaurant.
               </h2>
               <p className="intro mt-5">
-                Share your dining concept and goals. We reply within one business day.
+                Share your location and preferred time — we&apos;ll reach out directly to
+                discuss your restaurant&apos;s website.
               </p>
 
               <div className="mt-10 space-y-4 text-sm font-light text-body">
@@ -98,9 +110,9 @@ export function ContactSection({
                       <Check className="h-4 w-4 text-white" strokeWidth={1.75} aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="stat-title text-white">Brief Ready</p>
+                      <p className="stat-title text-white">Call Request Ready</p>
                       <p className="mt-1 text-sm font-light text-body">
-                        Send directly to {SITE_CONFIG.email} or copy below.
+                        Send directly to {SITE_CONFIG.email} or copy your details below.
                       </p>
                     </div>
                   </div>
@@ -111,7 +123,7 @@ export function ContactSection({
 
                   <div className="flex flex-wrap items-center gap-3">
                     <a href={mailtoHref} className="btn-premium">
-                      <span>Open Email App</span>
+                      <span>Send Call Request</span>
                       <ArrowRight
                         className="btn-arrow h-3.5 w-3.5"
                         strokeWidth={2.5}
@@ -131,7 +143,7 @@ export function ContactSection({
                       ) : (
                         <>
                           <Copy className="h-3.5 w-3.5 text-silver" strokeWidth={1.5} aria-hidden="true" />
-                          <span>Copy Brief</span>
+                          <span>Copy Details</span>
                         </>
                       )}
                     </button>
@@ -163,6 +175,23 @@ export function ContactSection({
                     </div>
 
                     <div>
+                      <label htmlFor="contact-phone" className="stat-title mb-2 block text-body">
+                        Phone Number
+                      </label>
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        required
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="+1 (555) 234-5678"
+                        className="w-full rounded-none border border-hairline bg-white/[0.03] px-4 py-3 text-sm text-ink placeholder:text-body/50 transition-colors focus:border-silver/50 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <div>
                       <label
                         htmlFor="contact-restaurant"
                         className="stat-title mb-2 block text-body"
@@ -179,39 +208,57 @@ export function ContactSection({
                         className="w-full rounded-none border border-hairline bg-white/[0.03] px-4 py-3 text-sm text-ink placeholder:text-body/50 transition-colors focus:border-silver/50 focus:outline-none"
                       />
                     </div>
+
+                    <div>
+                      <label htmlFor="contact-location" className="stat-title mb-2 block text-body">
+                        Location / City
+                      </label>
+                      <input
+                        id="contact-location"
+                        type="text"
+                        required
+                        value={location}
+                        onChange={(e) => setLocation(e.target.value)}
+                        placeholder="Austin, TX"
+                        className="w-full rounded-none border border-hairline bg-white/[0.03] px-4 py-3 text-sm text-ink placeholder:text-body/50 transition-colors focus:border-silver/50 focus:outline-none"
+                      />
+                    </div>
                   </div>
 
                   <div>
-                    <label htmlFor="contact-email" className="stat-title mb-2 block text-body">
-                      Email
+                    <label htmlFor="contact-time" className="stat-title mb-2 block text-body">
+                      Preferred Call Time
                     </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="owner@restaurant.com"
-                      className="w-full rounded-none border border-hairline bg-white/[0.03] px-4 py-3 text-sm text-ink placeholder:text-body/50 transition-colors focus:border-silver/50 focus:outline-none"
-                    />
+                    <select
+                      id="contact-time"
+                      value={preferredTime}
+                      onChange={(e) => setPreferredTime(e.target.value)}
+                      className="w-full rounded-none border border-hairline bg-white/[0.03] px-4 py-3 text-sm text-ink transition-colors focus:border-silver/50 focus:outline-none"
+                    >
+                      {CALL_TIME_SLOTS.map((slot) => (
+                        <option key={slot} value={slot} className="bg-bg text-ink">
+                          {slot}
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
                   <div>
                     <label htmlFor="contact-notes" className="stat-title mb-2 block text-body">
-                      Project Notes
+                      Notes (Optional)
                     </label>
                     <textarea
                       id="contact-notes"
-                      rows={3}
+                      rows={2}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
-                      placeholder="Location, reservation system, direct ordering, or timeline..."
+                      placeholder="Timezone or anything you'd like us to review before calling..."
                       className="w-full rounded-none border border-hairline bg-white/[0.03] px-4 py-3 text-sm text-ink placeholder:text-body/50 transition-colors focus:border-silver/50 focus:outline-none"
                     />
                   </div>
 
                   <button type="submit" className="btn-premium">
-                    <span>Send Inquiry</span>
+                    <span>Request a Call</span>
                     <ArrowRight
                       className="btn-arrow h-3.5 w-3.5"
                       strokeWidth={2.5}

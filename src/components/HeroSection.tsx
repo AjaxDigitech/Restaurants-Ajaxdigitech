@@ -10,7 +10,7 @@ export function HeroSection() {
       <img
         src="/images/hero-dining.jpg"
         alt="Moody obsidian luxury dining room interior with candlelight and stone tables"
-        className="absolute inset-0 h-full w-full object-cover opacity-25"
+        className="absolute inset-0 h-full w-full object-cover opacity-60 brightness-110 contrast-105"
       />
       <div className="hero-scrim absolute inset-0" aria-hidden="true" />
       <div className="bg-orb" aria-hidden="true" />
