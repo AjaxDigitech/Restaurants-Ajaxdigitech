@@ -64,8 +64,51 @@ export const PORTFOLIO_CATEGORIES: RestaurantCategory[] = [
 
 export const RESTAURANT_PROJECTS: RestaurantProject[] = [
   {
-    id: "sumi",
+    id: "al-faisal-mandi",
     index: "01",
+    name: "Al Faisal Mandi",
+    category: "Multi-Cuisine Dining",
+    cuisine: "Authentic Halal Mandi & Italian Cuisine",
+    location: "Sydney, Australia",
+    year: "2026",
+    summary:
+      "Family-friendly hospitality platform uniting authentic Arabian Mandi and Italian dining across Sydney locations with a 60-second table booking flow.",
+    challenge:
+      "A dual-cuisine restaurant brand in Sydney needed to present generous Halal Mandi platters alongside Italian favorites while streamlining table bookings and occasion inquiries.",
+    solution:
+      "Delivered a rich food-photography hero with under-60-second reservation positioning, multi-location clarity, special offers, and private occasion booking pages.",
+    image: "/images/al-faisal-mandi.png",
+    imageAlt: "Live website screenshot of Al Faisal Mandi halal Arabian Mandi and Italian restaurant in Sydney",
+    liveUrl: "https://alfaisalmandi.com.au/",
+    tags: ["60s Table Booking", "Multi-Location", "Event Catering"],
+    metrics: [
+      { label: "Booking Promise", value: "< 60s" },
+      { label: "Market", value: "Sydney, AU" },
+      { label: "Live Domain", value: "alfaisalmandi.com.au" },
+    ],
+    deliverables: [
+      "Full-Width Culinary Hero & Instant Table Booking",
+      "Arabian Mandi & Italian Menu Presentation",
+      "Special Offers & Multi-Location Finder",
+      "Private Occasions & Family Dining Funnel",
+    ],
+    stack: ["WordPress", "Table Booking", "Local SEO", "Performance Tuning"],
+    previewMockup: {
+      eyebrow: "HALAL MANDI & ITALIAN CUISINE • SYDNEY",
+      headline: "Sydney's Favourite Spot For Authentic Arabian Mandi & Italian dishes.",
+      subline: "Book Your Table in Under 60 Seconds.",
+      primaryAction: "Book Your Table",
+      secondaryAction: "Explore Menus",
+      highlights: [
+        { label: "Under 60 Seconds", detail: "Fast reservation conversion right in the hero" },
+        { label: "Dual Menu Craft", detail: "Showcasing both Arabian Mandi & Italian signatures" },
+        { label: "Group Occasions", detail: "Dedicated family & event celebration flows" },
+      ],
+    },
+  },
+  {
+    id: "sumi",
+    index: "02",
     name: "Sumi",
     category: "Fine Dining",
     cuisine: "12-Seat Omakase & Sake Bar",
@@ -109,7 +152,7 @@ export const RESTAURANT_PROJECTS: RestaurantProject[] = [
   },
   {
     id: "alder-rye",
-    index: "02",
+    index: "03",
     name: "Alder & Rye",
     category: "Wood-Fired & American",
     cuisine: "Wood-Fired American Kitchen",
@@ -153,7 +196,7 @@ export const RESTAURANT_PROJECTS: RestaurantProject[] = [
   },
   {
     id: "calle-sol",
-    index: "03",
+    index: "04",
     name: "Calle Sol",
     category: "Direct Ordering",
     cuisine: "Taqueria & Mezcal Bar",
@@ -192,49 +235,6 @@ export const RESTAURANT_PROJECTS: RestaurantProject[] = [
         { label: "Pickup Ordering", detail: "Direct order button anchored in header & hero" },
         { label: "Taco Tuesday", detail: "High-visibility promo badge built into hero cards" },
         { label: "Patio & Mezcal", detail: "Dedicated Vibes & Visit sections for foot traffic" },
-      ],
-    },
-  },
-  {
-    id: "al-faisal-mandi",
-    index: "04",
-    name: "Al Faisal Mandi",
-    category: "Multi-Cuisine Dining",
-    cuisine: "Authentic Halal Mandi & Italian Cuisine",
-    location: "Sydney, Australia",
-    year: "2026",
-    summary:
-      "Family-friendly hospitality platform uniting authentic Arabian Mandi and Italian dining across Sydney locations with a 60-second table booking flow.",
-    challenge:
-      "A dual-cuisine restaurant brand in Sydney needed to present generous Halal Mandi platters alongside Italian favorites while streamlining table bookings and occasion inquiries.",
-    solution:
-      "Delivered a rich food-photography hero with under-60-second reservation positioning, multi-location clarity, special offers, and private occasion booking pages.",
-    image: "/images/al-faisal-mandi.png",
-    imageAlt: "Live website screenshot of Al Faisal Mandi halal Arabian Mandi and Italian restaurant in Sydney",
-    liveUrl: "https://alfaisalmandi.com.au/",
-    tags: ["60s Table Booking", "Multi-Location", "Event Catering"],
-    metrics: [
-      { label: "Booking Promise", value: "< 60s" },
-      { label: "Market", value: "Sydney, AU" },
-      { label: "Live Domain", value: "alfaisalmandi.com.au" },
-    ],
-    deliverables: [
-      "Full-Width Culinary Hero & Instant Table Booking",
-      "Arabian Mandi & Italian Menu Presentation",
-      "Special Offers & Multi-Location Finder",
-      "Private Occasions & Family Dining Funnel",
-    ],
-    stack: ["WordPress", "Table Booking", "Local SEO", "Performance Tuning"],
-    previewMockup: {
-      eyebrow: "HALAL MANDI & ITALIAN CUISINE • SYDNEY",
-      headline: "Sydney's Favourite Spot For Authentic Arabian Mandi & Italian dishes.",
-      subline: "Book Your Table in Under 60 Seconds.",
-      primaryAction: "Book Your Table",
-      secondaryAction: "Explore Menus",
-      highlights: [
-        { label: "Under 60 Seconds", detail: "Fast reservation conversion right in the hero" },
-        { label: "Dual Menu Craft", detail: "Showcasing both Arabian Mandi & Italian signatures" },
-        { label: "Group Occasions", detail: "Dedicated family & event celebration flows" },
       ],
     },
   },
