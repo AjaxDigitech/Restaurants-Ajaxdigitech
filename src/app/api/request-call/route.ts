@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { saveSubmission } from "@/lib/submissions-store";
 
 interface RequestCallPayload {
   name?: string;
@@ -40,12 +41,22 @@ export async function POST(request: Request) {
     );
   }
 
+  try {
+    await saveSubmission({
+      name,
+      phone,
+      restaurantName,
+      location,
+      preferredTime,
+      notes,
+    });
+  } catch (err) {
+    console.error("Failed to save submission:", err);
+  }
+
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    return NextResponse.json(
-      { error: "Email service is not configured yet (missing RESEND_API_KEY)." },
-      { status: 503 },
-    );
+    return NextResponse.json({ ok: true, emailSent: false });
   }
 
   const toEmail = process.env.CONTACT_TO_EMAIL || "connect@ajaxdigitech.com";
@@ -112,18 +123,12 @@ export async function POST(request: Request) {
     if (!resendRes.ok) {
       const errorBody = await resendRes.text();
       console.error("Resend API error:", resendRes.status, errorBody);
-      return NextResponse.json(
-        { error: "Could not deliver your request right now. Please try emailing directly." },
-        { status: 502 },
-      );
+      return NextResponse.json({ ok: true, emailSent: false });
     }
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, emailSent: true });
   } catch (err) {
     console.error("Resend fetch error:", err);
-    return NextResponse.json(
-      { error: "Network error while sending request. Please try again." },
-      { status: 500 },
-    );
+    return NextResponse.json({ ok: true, emailSent: false });
   }
 }
