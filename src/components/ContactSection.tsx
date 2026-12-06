@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowRight, Check, Copy, Mail, Phone } from "lucide-react";
+import { ArrowRight, Check, Mail, Phone } from "lucide-react";
 import { Container } from "./Container";
 import { Reveal } from "./Reveal";
 import { SITE_CONFIG } from "@/data/restaurants";
@@ -24,8 +24,9 @@ export function ContactSection({
   const [location, setLocation] = useState("");
   const [preferredTime, setPreferredTime] = useState(CALL_TIME_SLOTS[1]);
   const [notes, setNotes] = useState("");
-  const [submittedBrief, setSubmittedBrief] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [submittedSummary, setSubmittedSummary] = useState<string | null>(null);
 
   useEffect(() => {
     if (!preselectedFocus) return;
@@ -35,37 +36,55 @@ export function ContactSection({
     });
   }, [preselectedFocus]);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formatted = [
-      `Call Request — ${restaurantName.trim()}`,
-      `Name: ${name.trim()}`,
-      `Phone: ${phone.trim()}`,
-      `Location: ${location.trim()}`,
-      `Preferred Call Time: ${preferredTime}`,
-      notes.trim() ? `Notes:\n${notes.trim()}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n\n");
+    setSubmitting(true);
+    setErrorMessage(null);
 
-    setSubmittedBrief(formatted);
-    setCopied(false);
-  };
-
-  const mailtoHref = submittedBrief
-    ? `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
-        `Call Request — ${restaurantName || "Restaurant Website"}`,
-      )}&body=${encodeURIComponent(submittedBrief)}`
-    : `mailto:${SITE_CONFIG.email}`;
-
-  const handleCopyBrief = async () => {
-    if (!submittedBrief) return;
     try {
-      await navigator.clipboard.writeText(submittedBrief);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      const response = await fetch("/api/request-call", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone,
+          restaurantName,
+          location,
+          preferredTime,
+          notes,
+        }),
+      });
+
+      const data = (await response.json()) as { ok?: boolean; error?: string };
+
+      if (!response.ok || !data.ok) {
+        setErrorMessage(
+          data.error || "Unable to send your request right now. Please try emailing directly.",
+        );
+        return;
+      }
+
+      const summary = [
+        `Restaurant: ${restaurantName.trim()}`,
+        `Name: ${name.trim()}`,
+        `Phone: ${phone.trim()}`,
+        `Location: ${location.trim()}`,
+        `Preferred Time: ${preferredTime}`,
+        notes.trim() ? `Notes: ${notes.trim()}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      setSubmittedSummary(summary);
+      setName("");
+      setPhone("");
+      setRestaurantName("");
+      setLocation("");
+      setNotes("");
     } catch {
-      setCopied(false);
+      setErrorMessage("Network error while sending request. Please try emailing directly.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -103,58 +122,32 @@ export function ContactSection({
             </div>
 
             <div className="border border-hairline p-6 md:p-8">
-              {submittedBrief ? (
+              {submittedSummary ? (
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
                     <span className="icon-chip icon-chip-sm">
                       <Check className="h-4 w-4 text-white" strokeWidth={1.75} aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="stat-title text-white">Call Request Ready</p>
+                      <p className="stat-title text-white">Call Request Received</p>
                       <p className="mt-1 text-sm font-light text-body">
-                        Send directly to {SITE_CONFIG.email} or copy your details below.
+                        Thank you. Our team has received your details and will call you at your
+                        preferred time.
                       </p>
                     </div>
                   </div>
 
                   <pre className="whitespace-pre-wrap border border-hairline bg-white/[0.02] p-4 font-mono text-xs leading-relaxed text-ink">
-                    {submittedBrief}
+                    {submittedSummary}
                   </pre>
 
-                  <div className="flex flex-wrap items-center gap-3">
-                    <a href={mailtoHref} className="btn-premium">
-                      <span>Send Call Request</span>
-                      <ArrowRight
-                        className="btn-arrow h-3.5 w-3.5"
-                        strokeWidth={2.5}
-                        aria-hidden="true"
-                      />
-                    </a>
-                    <button
-                      type="button"
-                      onClick={handleCopyBrief}
-                      className="inline-flex min-h-[44px] items-center gap-2 border border-divider px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.15em] text-ink transition-colors hover:border-silver/50 hover:text-white"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-silver" strokeWidth={1.75} aria-hidden="true" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5 text-silver" strokeWidth={1.5} aria-hidden="true" />
-                          <span>Copy Details</span>
-                        </>
-                      )}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSubmittedBrief(null)}
-                      className="min-h-[44px] px-3 font-mono text-[11px] uppercase tracking-[0.2em] text-body transition-colors hover:text-white"
-                    >
-                      Edit
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSubmittedSummary(null)}
+                    className="inline-flex min-h-[44px] items-center border border-divider px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.15em] text-ink transition-colors hover:border-silver/50 hover:text-white"
+                  >
+                    Submit Another Request
+                  </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
@@ -257,8 +250,27 @@ export function ContactSection({
                     />
                   </div>
 
-                  <button type="submit" className="btn-premium">
-                    <span>Request a Call</span>
+                  {errorMessage && (
+                    <div
+                      role="alert"
+                      className="border border-silver/30 bg-white/[0.03] px-4 py-3 text-xs text-ink"
+                    >
+                      <p>{errorMessage}</p>
+                      <a
+                        href={`mailto:${SITE_CONFIG.email}`}
+                        className="mt-1.5 inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-silver underline hover:text-white"
+                      >
+                        Email {SITE_CONFIG.email} directly
+                      </a>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="btn-premium disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <span>{submitting ? "Sending Request..." : "Request a Call"}</span>
                     <ArrowRight
                       className="btn-arrow h-3.5 w-3.5"
                       strokeWidth={2.5}
