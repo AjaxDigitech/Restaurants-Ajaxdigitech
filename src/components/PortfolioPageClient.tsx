@@ -3,9 +3,7 @@
 import { useState } from "react";
 import { HeroSection } from "./HeroSection";
 import { PortfolioShowcase } from "./PortfolioShowcase";
-import { PhilosophySection } from "./PhilosophySection";
 import { CapabilitiesSection } from "./CapabilitiesSection";
-import { ProcessSection } from "./ProcessSection";
 import { ContactSection } from "./ContactSection";
 
 export function PortfolioPageClient() {
@@ -15,13 +13,11 @@ export function PortfolioPageClient() {
     <>
       <HeroSection />
       <PortfolioShowcase
-        onSelectProjectConcept={(projectName) => setPreselectedFocus(projectName)}
+        onSelectProjectConcept={(projectName) => setPreselectedFocus(`Similar to ${projectName}`)}
       />
-      <PhilosophySection />
       <CapabilitiesSection
         onSelectCapability={(capabilityTitle) => setPreselectedFocus(capabilityTitle)}
       />
-      <ProcessSection />
       <ContactSection preselectedFocus={preselectedFocus} />
     </>
   );

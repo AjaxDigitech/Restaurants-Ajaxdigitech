@@ -7,11 +7,9 @@ import { Logo } from "./Logo";
 import { SITE_CONFIG } from "@/data/restaurants";
 
 const NAV_ITEMS = [
-  { index: "01", label: "Work", href: "#portfolio", external: false },
-  { index: "02", label: "Philosophy", href: "#philosophy", external: false },
-  { index: "03", label: "Capabilities", href: "#capabilities", external: false },
-  { index: "04", label: "Process", href: "#process", external: false },
-  { index: "05", label: "Main Site", href: SITE_CONFIG.mainSiteUrl, external: true },
+  { index: "01", label: "Portfolio", href: "#portfolio", external: false },
+  { index: "02", label: "Services", href: "#services", external: false },
+  { index: "03", label: "Main Site", href: SITE_CONFIG.mainSiteUrl, external: true },
 ];
 
 export function SiteHeader() {
@@ -29,7 +27,7 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ["portfolio", "philosophy", "capabilities", "process", "contact"];
+    const sectionIds = ["portfolio", "services", "contact"];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
