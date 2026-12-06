@@ -51,7 +51,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
-      <body className="bg-bg text-ink antialiased selection:bg-silver selection:text-black">
+      <body
+        suppressHydrationWarning
+        className="bg-bg text-ink antialiased selection:bg-silver selection:text-black"
+      >
         <a href="#main" className="skip-link">
           Skip to content
         </a>
