@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#050505" />
+  <rect x="2" y="2" width="60" height="60" stroke="#C0C0C0" stroke-opacity="0.25" stroke-width="1.5" />
+  <text
+    x="50%"
+    y="53%"
+    dominant-baseline="middle"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-weight="700"
+    font-size="24"
+    letter-spacing="-1.5"
+  >
+    AD
+  </text>
+</svg>
