@@ -136,12 +136,12 @@ export function PortfolioShowcase({
                     isFullWidth ? "min-h-[380px] md:min-h-[440px]" : "min-h-[340px] md:min-h-[410px]"
                   }`}
                 >
-                  {/* Background Image + Spec Case Study Scrim */}
+                  {/* Background Screenshot + Spec Case Study Scrim */}
                   {project.image ? (
                     <img
                       src={project.image}
                       alt={project.imageAlt}
-                      className="absolute inset-0 h-full w-full object-cover opacity-40 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105 group-hover:opacity-60"
+                      className="absolute inset-0 h-full w-full object-cover object-top opacity-45 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105 group-hover:opacity-70"
                     />
                   ) : (
                     <div className="case-card-fallback absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />

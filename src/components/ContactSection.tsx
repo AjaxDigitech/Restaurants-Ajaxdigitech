@@ -185,7 +185,7 @@ export function ContactSection({
                           required
                           value={restaurantName}
                           onChange={(e) => setRestaurantName(e.target.value)}
-                          placeholder="Osteria Vespera"
+                          placeholder="Alder & Rye"
                           className="w-full rounded-none border border-hairline bg-white/[0.03] px-4 py-3 text-sm text-ink placeholder:text-body/50 transition-colors focus:border-silver/50 focus:outline-none"
                         />
                       </div>

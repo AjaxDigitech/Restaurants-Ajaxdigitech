@@ -1,9 +1,9 @@
 export type RestaurantCategory =
   | "All"
   | "Fine Dining"
-  | "Steakhouse & Lounge"
-  | "Brasserie & Wine"
-  | "Direct Ordering";
+  | "Wood-Fired & American"
+  | "Direct Ordering"
+  | "Multi-Cuisine Dining";
 
 export interface RestaurantMetric {
   label: string;
@@ -23,7 +23,7 @@ export interface RestaurantProject {
   solution: string;
   image: string;
   imageAlt: string;
-  liveUrl?: string;
+  liveUrl: string;
   tags: string[];
   metrics: RestaurantMetric[];
   deliverables: string[];
@@ -57,230 +57,184 @@ export const SITE_CONFIG = {
 export const PORTFOLIO_CATEGORIES: RestaurantCategory[] = [
   "All",
   "Fine Dining",
-  "Brasserie & Wine",
-  "Steakhouse & Lounge",
+  "Wood-Fired & American",
   "Direct Ordering",
+  "Multi-Cuisine Dining",
 ];
 
 export const RESTAURANT_PROJECTS: RestaurantProject[] = [
   {
-    id: "kurogane-omakase",
+    id: "sumi",
     index: "01",
-    name: "Kurogane Omakase",
+    name: "Sumi",
     category: "Fine Dining",
-    cuisine: "14-Seat Kaiseki & Edomae Tasting Counter",
-    location: "SoHo, New York",
+    cuisine: "12-Seat Omakase & Sake Bar",
+    location: "Capitol Hill, Seattle",
     year: "2026",
     summary:
-      "Dark-room editorial architecture engineered around timed tasting-counter releases, private buyout inquiries, and seasonal fish provenance stories.",
+      "Intimate dark-editorial omakase website built around twelve counter seats, split-screen culinary photography, and direct seat reservation conversion.",
     challenge:
-      "A 14-seat omakase room relied on a rigid third-party template that diluted Michelin-caliber dining perception and buried private chef buyout inquiries behind four sub-menus.",
+      "A 12-seat omakase counter required a digital presence with the quiet discipline of the dining room itself — guiding guests straight to counter reservations without clutter.",
     solution:
-      "We designed an obsidian editorial flagship with direct Tock seat-release synchronization, interactive seasonal course previews, and a streamlined one-screen concierge buyout flow.",
-    image: "/images/kurogane-omakase.jpg",
-    imageAlt:
-      "Artisanal nigiri served on dark chiseled slate stone over a charred cedar counter with brushed silver chopsticks",
-    // Set liveUrl: "https://your-client-restaurant.com" to display an external "Visit Live Site" link in the preview modal
-    tags: ["Tock Seat Releases", "Tasting Menu CMS", "Private Buyout Funnel"],
+      "Designed a high-contrast obsidian layout with vertical rail navigation, split-panel sushi imagery, and focused 'Reserve a Seat' and 'The Experience' paths.",
+    image: "/images/sumi.png",
+    imageAlt: "Live website screenshot of Sumi omakase and sake bar in Capitol Hill, Seattle",
+    liveUrl: "https://sumi.ajaxdigitech.com/",
+    tags: ["Omakase Counter", "Seat Reservation", "Editorial UI"],
     metrics: [
-      { label: "Private Dining Inquiries", value: "+142%" },
-      { label: "First Contentful Paint", value: "0.7s" },
-      { label: "Waitlist Fill Rate", value: "99.4%" },
+      { label: "Seating Format", value: "12 Seats" },
+      { label: "Primary Action", value: "Reserve" },
+      { label: "Live Domain", value: "sumi.ajaxdigitech.com" },
     ],
     deliverables: [
-      "Bespoke Art Direction & Editorial Copywriting",
-      "Real-Time Tock Release Countdown & Seat Widget",
-      "Seasonal Omakase & Sake Pairing Archive",
-      "Structured Michelin & Local Culinary Schema",
+      "Custom Dark-Mode Hospitality Art Direction",
+      "Vertical Rail Navigation (Counter, Omakase, Menu, Gallery)",
+      "Direct Seat Reservation Funnel",
+      "Mobile-Responsive Visual Gallery & Menu",
     ],
-    stack: ["Next.js", "Tailwind CSS", "Tock Embed API", "Sanity CMS"],
+    stack: ["Custom Web Build", "Responsive UI", "Reservation Flow", "SEO"],
     previewMockup: {
-      eyebrow: "/// COUNTER SEATINGS • TWO NIGHTLY RELEASES",
-      headline: "Eighteen courses cut to order on aged hinoki.",
+      eyebrow: "OMAKASE • SAKE BAR • CAPITOL HILL, SEATTLE",
+      headline: "Fish. Rice. Patience.",
       subline:
-        "Reservations open on the first of each month at 10:00 EST for counter and private tatami seatings.",
-      primaryAction: "Reserve Counter",
-      secondaryAction: "View Seasonal Progression",
+        "Twelve seats, one chef and a counter where every piece is placed in your hand the moment it's ready.",
+      primaryAction: "Reserve a Seat",
+      secondaryAction: "The Experience",
       highlights: [
-        { label: "18:00 & 20:45", detail: "Two intimate nightly counter seatings" },
-        { label: "Toyosu Direct", detail: "Nightly air-freighted seasonal line-caught fish" },
-        { label: "Private Buyout", detail: "Up to 14 guests with custom sommelier pairing" },
+        { label: "The Counter", detail: "Intimate 12-seat chef-led progression" },
+        { label: "Omakase & Sake", detail: "Curated seasonal pairings and menu storytelling" },
+        { label: "Direct Booking", detail: "Zero-friction reservation entry from every view" },
       ],
     },
   },
   {
-    id: "osteria-vespera",
+    id: "alder-rye",
     index: "02",
-    name: "Osteria Vespera",
-    category: "Brasserie & Wine",
-    cuisine: "Wood-Fired Piedmontese & Natural Wine Bar",
-    location: "Coconut Grove, Miami",
+    name: "Alder & Rye",
+    category: "Wood-Fired & American",
+    cuisine: "Wood-Fired American Kitchen",
+    location: "South Congress, Austin",
     year: "2026",
     summary:
-      "Accessible HTML wine cellar index and Resy table architecture turning late-night neighborhood searches into high-margin sommelier pairings.",
+      "Warm editorial supper-house flagship showcasing Texas beef, Gulf seafood, and seasonal farm produce with immediate table booking and hours visibility.",
     challenge:
-      "Guests on mobile struggled to pinch-zoom 12-page PDF wine and pasta menus, causing high bounce rates on Friday evenings and missed cellar pre-orders.",
+      "Diners searching on South Congress needed instant clarity on nightly hours, location, and live table availability alongside an authentic wood-fired atmosphere.",
     solution:
-      "Replaced static PDFs with an instant-filter cellar & daily pasta board backed by CMS controls, Resy priority table routing, and neighborhood Google Pack SEO.",
-    image: "/images/osteria-vespera.jpg",
-    imageAlt:
-      "Hand-rolled tagliolini topped with shaved black truffle beside a crystal glass of Nebbiolo wine on slate",
-    tags: ["Interactive Wine Cellar", "Resy Routing", "Local SEO"],
+      "Crafted a full-bleed dining table hero with serif editorial typography, 'Book a Table' and 'See the Menu' actions, and a bottom utility strip for hours and address.",
+    image: "/images/alder-rye.png",
+    imageAlt: "Live website screenshot of Alder & Rye wood-fired kitchen in Austin, Texas",
+    liveUrl: "https://alder-rye.ajaxdigitech.com/",
+    tags: ["Table Reservations", "Full-Bleed Hero", "Local Info Bar"],
     metrics: [
-      { label: "Direct Table Bookings", value: "+68%" },
-      { label: "Mobile Bounce Reduction", value: "-54%" },
-      { label: "Lighthouse SEO Score", value: "100/100" },
+      { label: "Service Window", value: "5–10 PM" },
+      { label: "Guest Rating", value: "4.9 ★" },
+      { label: "Live Domain", value: "alder-rye.ajaxdigitech.com" },
     ],
     deliverables: [
-      "Zero-PDF Filterable Menu & Sommelier Cellar List",
-      "Resy Table Availability & Bar Walk-In Status",
-      "Private Cellar Vault Inquiry Flow",
-      "Menu & Restaurant JSON-LD Structured Data",
+      "Editorial Serif & Sans Typography System",
+      "Above-the-Fold Booking & Menu CTAs",
+      "Hours, Street Address & Guest Rating Strip",
+      "Story, Menu & Gallery Architecture",
     ],
-    stack: ["Next.js", "TypeScript", "Resy API", "Edge Caching"],
+    stack: ["Custom Web Build", "Editorial Typography", "Booking CTA", "Local SEO"],
     previewMockup: {
-      eyebrow: "/// PASTA LAB & SUBTERRANEAN CELLAR",
-      headline: "Hand-cut tajarin, Nebbiolo by the glass, open hearth.",
+      eyebrow: "WOOD-FIRED KITCHEN • SOUTH CONGRESS, AUSTIN",
+      headline: "Supper, the slow way.",
       subline:
-        "Daily extruded heritage grain pasta and 420 low-intervention Piedmont & Etna bottles poured until midnight.",
+        "Everything we cook touches fire. Texas beef, Gulf fish and whatever the farms down the road couldn't stop growing this week.",
       primaryAction: "Book a Table",
-      secondaryAction: "Explore Wine Cellar",
+      secondaryAction: "See the Menu",
       highlights: [
-        { label: "420+ Labels", detail: "Searchable cellar by region, vintage & pairing" },
-        { label: "Live Menu Sync", detail: "Front-of-house updates sell-outs in 10 seconds" },
-        { label: "Cellar Vault", detail: "Private chef dinners for 8 to 22 guests" },
+        { label: "Tonight", detail: "Open 5 – 10 pm on South Congress Ave" },
+        { label: "Wood-Fired Menu", detail: "Texas beef, Gulf seafood & local farm produce" },
+        { label: "4.9 on Google", detail: "Social proof surfaced right below the fold" },
       ],
     },
   },
   {
-    id: "fuego-brasa",
+    id: "calle-sol",
     index: "03",
-    name: "Fuego & Brasa",
-    category: "Steakhouse & Lounge",
-    cuisine: "Dry-Aged Open-Hearth Steakhouse & Mezcaleria",
-    location: "Brickell, Miami",
-    year: "2025",
-    summary:
-      "High-ticket corporate buyout and VIP bottle-service platform unifying multi-room dining reservations with automated event deposits.",
-    challenge:
-      "Corporate dining inquiries were handled manually over scattered email threads, losing weekend private room deposits to faster competing hospitality groups.",
-    solution:
-      "Engineered a sharp architectural private dining configurator with SevenRooms sync, dry-aging locker previews, and instant deposit workflows.",
-    image: "/images/fuego-brasa.jpg",
-    imageAlt:
-      "Charred dry-aged tomahawk ribeye on dark basalt stone beside brushed steel carving utensils and hearth embers",
-    tags: ["SevenRooms Sync", "Private Event Portal", "VIP Locker Club"],
-    metrics: [
-      { label: "Private Events Pipeline", value: "$48K/mo" },
-      { label: "Corporate Booking Speed", value: "3.1x" },
-      { label: "Mobile Speed Index", value: "0.9s" },
-    ],
-    deliverables: [
-      "Interactive Private Room Capacity & Menu Builder",
-      "SevenRooms Dining Room & Mezcal Lounge Routing",
-      "Dry-Age Reserve & Sommelier Cut Guide",
-      "Executive Concierge SMS & CRM Webhook Sync",
-    ],
-    stack: ["Next.js", "SevenRooms", "Tailwind CSS", "Stripe Deposits"],
-    previewMockup: {
-      eyebrow: "/// LIVE-FIRE HEARTH • MEZCALERIA",
-      headline: "45-day Prime cuts over white oak embers.",
-      subline:
-        "Main dining room, hidden agave tasting lounge, and three soundproofed private vaults in the heart of Brickell.",
-      primaryAction: "Reserve Dining Room",
-      secondaryAction: "Plan Private Event",
-      highlights: [
-        { label: "Three Vaults", detail: "Dedicated audio-visual suites for 12–60 guests" },
-        { label: "Agave Program", detail: "95 artisanal mezcals curated by glass or flight" },
-        { label: "Instant Proposals", detail: "Downloadable per-guest prix-fixe specifications" },
-      ],
-    },
-  },
-  {
-    id: "saffron-salt",
-    index: "04",
-    name: "Saffron & Salt",
+    name: "Calle Sol",
     category: "Direct Ordering",
-    cuisine: "Coastal Mediterranean & Raw Bar",
-    location: "Coral Gables, FL",
-    year: "2025",
-    summary:
-      "Commission-free direct online ordering and seasonal catch flagship built to reclaim profit margin from third-party delivery apps.",
-    challenge:
-      "Third-party marketplaces were capturing 28–30% commission on takeout orders while presenting the restaurant in an undifferentiated feed.",
-    solution:
-      "Built an editorial Toast-integrated native ordering storefront with SMS reorder links, dynamic catch-of-the-day updates, and branded loyalty capture.",
-    image: "/images/saffron-salt.jpg",
-    imageAlt:
-      "Seared sea bass with saffron emulsion plated on matte black stoneware with silver spoon on dark slate",
-    tags: ["Direct Ordering", "Toast POS Sync", "Margin Recovery"],
-    metrics: [
-      { label: "App Commission Saved", value: "-42%" },
-      { label: "Repeat Direct Orders", value: "+89%" },
-      { label: "Avg. Ticket Lift", value: "+24%" },
-    ],
-    deliverables: [
-      "Commission-Free Branded Takeout & Curbside Flow",
-      "Real-Time Toast POS Menu & Modifier Sync",
-      "Daily Raw Bar & Mediterranean Catch Board",
-      "Neighborhood Local Pack & Schema Optimization",
-    ],
-    stack: ["Next.js", "Toast POS API", "Tailwind CSS", "Analytics"],
-    previewMockup: {
-      eyebrow: "/// MEDITERRANEAN COASTAL KITCHEN",
-      headline: "Line-caught branzino, saffron broth, zero delivery markups.",
-      subline:
-        "Dine overlooking the courtyard or order directly from our kitchen with exact prep-time tracking.",
-      primaryAction: "Order Direct",
-      secondaryAction: "Reserve Patio",
-      highlights: [
-        { label: "Zero Markups", detail: "In-house pricing preserved on every direct order" },
-        { label: "Live Kitchen Prep", detail: "Real-time pickup countdown synced with Toast" },
-        { label: "Family Feasts", detail: "One-tap curated dinner packages for four" },
-      ],
-    },
-  },
-  {
-    id: "maison-verre",
-    index: "05",
-    name: "Maison Verre",
-    category: "Brasserie & Wine",
-    cuisine: "All-Day French Brasserie, Patisserie & Espresso Bar",
-    location: "West Village, New York",
+    cuisine: "Taqueria & Mezcal Bar",
+    location: "Silver Lake, Los Angeles",
     year: "2026",
     summary:
-      "Dual-mode day-to-night digital experience uniting morning viennoiserie pre-order drops with candlelit evening brasserie table bookings.",
+      "Bold high-energy taqueria and mezcal bar storefront engineered for fast pickup ordering, patio bookings, and weekly Taco Tuesday promotions.",
     challenge:
-      "Morning bakery regulars and evening steak-frites diners needed distinct booking and pre-order journeys without fragmenting the brand across two domains.",
+      "A high-volume neighborhood taqueria needed a vibrant personality-driven site that puts 'Order Pickup' front and center without sacrificing mobile speed.",
     solution:
-      "Created an adaptive single-domain web flagship with morning/evening service modes, pre-order pastry allocation drops, and catering ledger automation.",
-    image: "/images/maison-verre.jpg",
-    imageAlt:
-      "Flaky golden croissants on matte charcoal stoneware beside a brushed silver espresso demitasse on dark marble",
-    tags: ["Pastry Pre-Orders", "Day/Night Architecture", "Catering Portal"],
+      "Built a sunlit editorial layout with oversized display typography, tactile photo card stack, promotional callout badge, and instant pickup/menu actions.",
+    image: "/images/calle-sol.png",
+    imageAlt: "Live website screenshot of Calle Sol taqueria and mezcal bar in Silver Lake, Los Angeles",
+    liveUrl: "https://calle-sol.ajaxdigitech.com/",
+    tags: ["Direct Pickup", "Promotional Badges", "Mobile-First"],
     metrics: [
-      { label: "Weekly Direct Pre-Orders", value: "2,400+" },
-      { label: "Checkout Completion", value: "4.2x" },
-      { label: "Catering Lead Volume", value: "+118%" },
+      { label: "Primary Funnel", value: "Pickup" },
+      { label: "Promo Feature", value: "$3 Taco Tue" },
+      { label: "Live Domain", value: "calle-sol.ajaxdigitech.com" },
     ],
     deliverables: [
-      "Scheduled Morning Viennoiserie & Espresso Drop Storefront",
-      "Evening Brasserie Reservation & Prix-Fixe Showcase",
-      "Executive Office & Shoot Catering Request Engine",
-      "Sub-Second Image Optimization & Motion System",
+      "High-Contrast Brand & Display Typography",
+      "Direct 'Order Pickup' & 'See the Menu' Flow",
+      "Visual Dish Collage & Weekly Special Callouts",
+      "Patio Dining & Vibes Showcase",
     ],
-    stack: ["Next.js", "Square Orders API", "OpenTable", "TypeScript"],
+    stack: ["Custom Web Build", "Pickup Ordering", "Brand Identity", "Mobile UX"],
     previewMockup: {
-      eyebrow: "/// BOULANGERIE 07:30 • BRASSERIE 17:30",
-      headline: "Laminated butter by morning. Burgundy & brass by night.",
+      eyebrow: "SILVER LAKE • LOS ANGELES",
+      headline: "Tacos. Mezcal. Sunshine.",
       subline:
-        "Reserve limited weekend pastry boxes ahead of sell-out or claim a marble booth for late dinner.",
-      primaryAction: "Pre-Order Pastry Box",
-      secondaryAction: "Book Dinner",
+        "Street-style tacos on hand-pressed tortillas, guac made to order and margaritas with real lime. Pull up a patio seat.",
+      primaryAction: "Order Pickup",
+      secondaryAction: "See the Menu",
       highlights: [
-        { label: "Timed Bake Drops", detail: "Live batch inventory preventing morning sell-out queues" },
-        { label: "After-Hours Switch", detail: "Interface transitions seamlessly for evening service" },
-        { label: "Studio Catering", detail: "Automated morning pastry & coffee box scheduling" },
+        { label: "Pickup Ordering", detail: "Direct order button anchored in header & hero" },
+        { label: "Taco Tuesday", detail: "High-visibility promo badge built into hero cards" },
+        { label: "Patio & Mezcal", detail: "Dedicated Vibes & Visit sections for foot traffic" },
+      ],
+    },
+  },
+  {
+    id: "al-faisal-mandi",
+    index: "04",
+    name: "Al Faisal Mandi",
+    category: "Multi-Cuisine Dining",
+    cuisine: "Authentic Halal Mandi & Italian Cuisine",
+    location: "Sydney, Australia",
+    year: "2026",
+    summary:
+      "Family-friendly hospitality platform uniting authentic Arabian Mandi and Italian dining across Sydney locations with a 60-second table booking flow.",
+    challenge:
+      "A dual-cuisine restaurant brand in Sydney needed to present generous Halal Mandi platters alongside Italian favorites while streamlining table bookings and occasion inquiries.",
+    solution:
+      "Delivered a rich food-photography hero with under-60-second reservation positioning, multi-location clarity, special offers, and private occasion booking pages.",
+    image: "/images/al-faisal-mandi.png",
+    imageAlt: "Live website screenshot of Al Faisal Mandi halal Arabian Mandi and Italian restaurant in Sydney",
+    liveUrl: "https://alfaisalmandi.com.au/",
+    tags: ["60s Table Booking", "Multi-Location", "Event Catering"],
+    metrics: [
+      { label: "Booking Promise", value: "< 60s" },
+      { label: "Market", value: "Sydney, AU" },
+      { label: "Live Domain", value: "alfaisalmandi.com.au" },
+    ],
+    deliverables: [
+      "Full-Width Culinary Hero & Instant Table Booking",
+      "Arabian Mandi & Italian Menu Presentation",
+      "Special Offers & Multi-Location Finder",
+      "Private Occasions & Family Dining Funnel",
+    ],
+    stack: ["WordPress", "Table Booking", "Local SEO", "Performance Tuning"],
+    previewMockup: {
+      eyebrow: "HALAL MANDI & ITALIAN CUISINE • SYDNEY",
+      headline: "Sydney's Favourite Spot For Authentic Arabian Mandi & Italian dishes.",
+      subline: "Book Your Table in Under 60 Seconds.",
+      primaryAction: "Book Your Table",
+      secondaryAction: "Explore Menus",
+      highlights: [
+        { label: "Under 60 Seconds", detail: "Fast reservation conversion right in the hero" },
+        { label: "Dual Menu Craft", detail: "Showcasing both Arabian Mandi & Italian signatures" },
+        { label: "Group Occasions", detail: "Dedicated family & event celebration flows" },
       ],
     },
   },
@@ -296,7 +250,7 @@ export const STATS_ITEMS: HospitalityStat[] = [
   {
     title: "01 / DIRECT RESERVATIONS",
     headline: "Reservation-First Architecture",
-    caption: "Frictionless Resy, Tock, OpenTable & SevenRooms guest flows",
+    caption: "Frictionless table booking & counter seat reservation flows",
   },
   {
     title: "02 / MARGIN PROTECTION",

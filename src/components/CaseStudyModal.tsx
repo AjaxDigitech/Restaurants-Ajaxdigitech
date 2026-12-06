@@ -182,7 +182,7 @@ export function CaseStudyModal({
                       <span className="h-1.5 w-1.5 bg-silver/20" />
                     </div>
                     <span className="font-mono text-[10px] tracking-[0.12em] text-body">
-                      {project.id}.com
+                      {project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                     </span>
                     <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-silver">
                       {project.year}
@@ -190,51 +190,34 @@ export function CaseStudyModal({
                   </div>
 
                   {/* Simulated Website Viewport */}
-                  <div className="relative min-h-[300px] overflow-hidden md:min-h-[340px]">
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt}
-                      className="absolute inset-0 h-full w-full object-cover opacity-45"
-                    />
-                    <div className="case-card-scrim absolute inset-0" />
+                  {screenTab === "hero" ? (
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-bg">
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </div>
+                  ) : (
+                    <div className="relative min-h-[300px] overflow-hidden md:min-h-[340px]">
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt}
+                        className="absolute inset-0 h-full w-full object-cover object-top opacity-25"
+                      />
+                      <div className="case-card-scrim absolute inset-0" />
 
-                    <div className="relative z-10 flex h-full min-h-[300px] flex-col justify-between p-5 md:min-h-[340px] md:p-7">
-                      <div className="flex items-center justify-between">
-                        <span className="font-display text-xs font-bold uppercase tracking-[0.18em] text-white">
-                          {project.name}
-                        </span>
-                        <span className="border border-silver/30 bg-bg/70 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-silver">
-                          {screenTab === "hero" ? "Live Concept" : "UX Spec"}
-                        </span>
-                      </div>
-
-                      {screenTab === "hero" ? (
-                        <div className="mt-8 space-y-4">
-                          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-silver">
-                            {project.previewMockup.eyebrow}
-                          </p>
-                          <h4
-                            className={`font-display font-bold leading-tight tracking-[-0.02em] text-white ${
-                              viewport === "mobile" ? "text-xl" : "text-2xl md:text-3xl"
-                            }`}
-                          >
-                            {project.previewMockup.headline}
-                          </h4>
-                          <p className="max-w-md text-xs font-light leading-relaxed text-ink/85 md:text-sm">
-                            {project.previewMockup.subline}
-                          </p>
-                          <div className="flex flex-wrap items-center gap-3 pt-1">
-                            <span className="btn-premium pointer-events-none">
-                              <span>{project.previewMockup.primaryAction}</span>
-                              <ArrowRight className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
-                            </span>
-                            <span className="border border-silver/30 bg-bg/75 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.15em] text-ink">
-                              {project.previewMockup.secondaryAction}
-                            </span>
-                          </div>
+                      <div className="relative z-10 flex h-full min-h-[300px] flex-col justify-between p-5 md:min-h-[340px] md:p-7">
+                        <div className="flex items-center justify-between">
+                          <span className="font-display text-xs font-bold uppercase tracking-[0.18em] text-white">
+                            {project.name}
+                          </span>
+                          <span className="border border-silver/30 bg-bg/70 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-silver">
+                            UX Spec
+                          </span>
                         </div>
-                      ) : (
-                        <div className="mt-6 grid gap-3 bg-bg/85 p-4 backdrop-blur-sm">
+
+                        <div className="mt-6 grid gap-3 bg-bg/90 p-4 backdrop-blur-sm">
                           <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-silver">
                             /// Engineered Hospitality Journeys
                           </p>
@@ -250,9 +233,9 @@ export function CaseStudyModal({
                             </div>
                           ))}
                         </div>
-                      )}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
