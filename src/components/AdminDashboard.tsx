@@ -15,6 +15,7 @@ import {
   Search,
 } from "lucide-react";
 import { Container } from "./Container";
+import { CustomSelect } from "./CustomSelect";
 import { Logo } from "./Logo";
 import type { CallSubmission, SubmissionStatus } from "@/lib/submissions-store";
 
@@ -32,14 +33,13 @@ export function AdminDashboard({
   initialAuthenticated: boolean;
 }) {
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
-  const [username, setUsername] = useState("ajaxdigitech@gmail.com");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
   const [loggingIn, setLoggingIn] = useState(false);
 
   const [submissions, setSubmissions] = useState<CallSubmission[]>([]);
-  const [storageMode, setStorageMode] = useState<"redis" | "local">("local");
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -62,10 +62,8 @@ export function AdminDashboard({
       }
       const data = (await res.json()) as {
         submissions: CallSubmission[];
-        storageMode: "redis" | "local";
       };
       setSubmissions(data.submissions ?? []);
-      setStorageMode(data.storageMode ?? "local");
     } catch {
       setLoadError("Network error while loading submissions.");
     } finally {
@@ -235,6 +233,7 @@ export function AdminDashboard({
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
+                  placeholder="Enter username"
                   className="w-full rounded-none border border-hairline bg-white/[0.03] px-4 py-3 text-sm text-ink placeholder:text-body/50 transition-colors focus:border-silver/50 focus:outline-none"
                 />
               </div>
@@ -297,22 +296,32 @@ export function AdminDashboard({
   const newCount = submissions.filter((s) => s.status === "new").length;
 
   return (
-    <div className="min-h-screen bg-bg pb-20">
-      <header className="hairline-b sticky top-0 z-30 bg-bg/90 backdrop-blur-md">
-        <Container size="wide" className="flex flex-wrap items-center justify-between gap-4 py-5">
-          <div className="flex items-center gap-5">
-            <Link href="/" aria-label="Back to Ajax Digitech portfolio">
-              <Logo />
-            </Link>
-            <span className="hidden font-mono text-[11px] uppercase tracking-[0.25em] text-silver sm:inline">
-              /// Call Submissions
-            </span>
-          </div>
+    <div className="min-h-screen bg-bg pb-16 md:pb-20">
+      <header className="hairline-b sticky top-0 z-30 bg-bg/95 backdrop-blur-md">
+        <Container size="wide" className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:py-5">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <Link href="/" aria-label="Back to Ajax Digitech portfolio">
+                <Logo />
+              </Link>
+              <span className="hidden font-mono text-[11px] uppercase tracking-[0.25em] text-silver sm:inline">
+                /// Call Submissions
+              </span>
+            </div>
 
-          <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="inline-flex min-h-[40px] items-center gap-1.5 border border-hairline px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-body transition-colors hover:border-silver/40 hover:text-white"
+              className="inline-flex min-h-[40px] items-center gap-1.5 border border-hairline px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-body transition-colors hover:border-silver/40 hover:text-white sm:hidden"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+              <span>Site</span>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-2.5">
+            <Link
+              href="/"
+              className="hidden min-h-[40px] items-center justify-center gap-1.5 border border-hairline px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-body transition-colors hover:border-silver/40 hover:text-white sm:inline-flex"
             >
               <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Site</span>
@@ -322,20 +331,20 @@ export function AdminDashboard({
               type="button"
               onClick={handleExportCsv}
               disabled={filteredSubmissions.length === 0}
-              className="inline-flex min-h-[40px] items-center gap-1.5 border border-hairline px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-silver transition-colors hover:border-silver/40 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 border border-hairline px-2.5 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-silver transition-colors hover:border-silver/40 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:px-3.5 sm:tracking-[0.2em]"
             >
-              <Download className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-              <span>Export CSV</span>
+              <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              <span className="truncate">Export CSV</span>
             </button>
 
             <button
               type="button"
               onClick={fetchSubmissions}
               disabled={loading}
-              className="inline-flex min-h-[40px] items-center gap-1.5 border border-hairline px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-body transition-colors hover:border-silver/40 hover:text-white disabled:opacity-50"
+              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 border border-hairline px-2.5 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-body transition-colors hover:border-silver/40 hover:text-white disabled:opacity-50 sm:px-3.5 sm:tracking-[0.2em]"
             >
               <RefreshCw
-                className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
+                className={`h-3.5 w-3.5 shrink-0 ${loading ? "animate-spin" : ""}`}
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
@@ -345,17 +354,17 @@ export function AdminDashboard({
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex min-h-[40px] items-center gap-1.5 border border-divider px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ink transition-colors hover:border-silver/50 hover:text-white"
+              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 border border-divider px-2.5 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-ink transition-colors hover:border-silver/50 hover:text-white sm:px-3.5 sm:tracking-[0.2em]"
             >
-              <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+              <LogOut className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
               <span>Sign Out</span>
             </button>
           </div>
         </Container>
       </header>
 
-      <Container size="wide" className="pt-10">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+      <Container size="wide" className="pt-8 md:pt-10">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow mb-2">/// Incoming Leads</p>
             <h1 className="font-display text-3xl font-bold tracking-[-0.02em] text-white md:text-4xl">
@@ -363,32 +372,22 @@ export function AdminDashboard({
             </h1>
           </div>
 
-          <div className="flex items-center gap-6 border border-hairline px-5 py-3">
-            <div>
+          <div className="grid grid-cols-2 items-center border border-hairline sm:flex sm:gap-6 sm:px-5 sm:py-3">
+            <div className="px-4 py-3 sm:p-0">
               <span className="stat-caption block">Total</span>
               <span className="font-display text-xl font-bold text-white">
                 {submissions.length}
               </span>
             </div>
-            <div className="h-7 w-px bg-hairline" />
-            <div>
+            <div className="border-l border-hairline px-4 py-3 sm:border-l sm:pl-6 sm:py-0">
               <span className="stat-caption block">New</span>
               <span className="font-display text-xl font-bold text-silver">{newCount}</span>
             </div>
           </div>
         </div>
 
-        {storageMode === "local" && (
-          <div className="mt-6 border border-hairline bg-white/[0.02] px-4 py-3 text-xs font-light text-body">
-            Running on local/ephemeral storage. Add{" "}
-            <code className="font-mono text-platinum">KV_REST_API_URL</code> and{" "}
-            <code className="font-mono text-platinum">KV_REST_API_TOKEN</code> in Vercel
-            for permanent cloud persistence across deployments.
-          </div>
-        )}
-
         {/* Filter Bar */}
-        <div className="mt-8 grid gap-4 border border-hairline p-4 md:grid-cols-[1fr_220px_auto] md:items-center">
+        <div className="mt-6 grid gap-3 border border-hairline p-3 sm:mt-8 sm:p-4 md:grid-cols-[1fr_220px_auto] md:items-center md:gap-4">
           <div className="relative">
             <Search
               className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-body"
@@ -400,30 +399,24 @@ export function AdminDashboard({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter by restaurant, name, phone, or city..."
-              className="w-full rounded-none border border-hairline bg-white/[0.03] py-2.5 pr-4 pl-10 text-sm text-ink placeholder:text-body/50 transition-colors focus:border-silver/50 focus:outline-none"
+              className="min-h-[44px] w-full rounded-none border border-hairline bg-white/[0.03] py-2.5 pr-4 pl-10 text-sm text-ink placeholder:text-body/50 transition-colors focus:border-silver/50 focus:outline-none"
             />
           </div>
 
-          <select
-            aria-label="Filter by preferred call time"
+          <CustomSelect
+            ariaLabel="Filter by preferred call time"
             value={timeFilter}
-            onChange={(e) => setTimeFilter(e.target.value)}
-            className="w-full rounded-none border border-hairline bg-white/[0.03] px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-silver/50 focus:outline-none"
-          >
-            {TIME_FILTERS.map((opt) => (
-              <option key={opt.value} value={opt.value} className="bg-bg text-ink">
-                {opt.label}
-              </option>
-            ))}
-          </select>
+            options={TIME_FILTERS}
+            onChange={setTimeFilter}
+          />
 
-          <div className="flex items-center gap-1 border border-hairline p-1">
+          <div className="grid grid-cols-3 gap-1 border border-hairline p-1 md:flex">
             {(["all", "new", "called"] as const).map((status) => (
               <button
                 key={status}
                 type="button"
                 onClick={() => setStatusFilter(status)}
-                className={`px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                className={`min-h-[36px] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors ${
                   statusFilter === status
                     ? "bg-white/[0.08] text-white"
                     : "text-body hover:text-white"
@@ -444,18 +437,18 @@ export function AdminDashboard({
         {/* Submissions List */}
         <div className="mt-6 border border-hairline">
           {loading && submissions.length === 0 ? (
-            <p className="p-10 text-center text-sm font-light text-body">
+            <p className="p-8 text-center text-sm font-light text-body md:p-10">
               Loading call requests...
             </p>
           ) : filteredSubmissions.length === 0 ? (
-            <p className="p-10 text-center text-sm font-light text-body">
+            <p className="p-8 text-center text-sm font-light text-body md:p-10">
               No call submissions match your current filter.
             </p>
           ) : (
             filteredSubmissions.map((item, idx) => (
               <div
                 key={item.id}
-                className={`grid gap-5 p-6 md:grid-cols-12 md:items-center ${
+                className={`grid gap-4 p-5 md:grid-cols-12 md:items-center md:gap-5 md:p-6 ${
                   idx > 0 ? "hairline-t" : ""
                 }`}
               >
@@ -491,11 +484,11 @@ export function AdminDashboard({
                   </p>
                 </div>
 
-                <div className="flex md:col-span-2 md:justify-end">
+                <div className="flex pt-1 md:col-span-2 md:justify-end md:pt-0">
                   <button
                     type="button"
                     onClick={() => handleToggleStatus(item)}
-                    className={`inline-flex min-h-[38px] items-center gap-2 border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors ${
+                    className={`inline-flex min-h-[40px] w-full items-center justify-center gap-2 border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors md:w-auto ${
                       item.status === "called"
                         ? "border-silver/40 bg-white/[0.05] text-white"
                         : "border-hairline text-silver hover:border-silver/40 hover:text-white"

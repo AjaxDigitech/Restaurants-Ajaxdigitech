@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, Check, Mail, Phone } from "lucide-react";
 import { Container } from "./Container";
+import { CustomSelect } from "./CustomSelect";
 import { Reveal } from "./Reveal";
 import { SITE_CONFIG } from "@/data/restaurants";
 
@@ -222,18 +223,13 @@ export function ContactSection({
                     <label htmlFor="contact-time" className="stat-title mb-2 block text-body">
                       Preferred Call Time
                     </label>
-                    <select
+                    <CustomSelect
                       id="contact-time"
+                      ariaLabel="Preferred Call Time"
                       value={preferredTime}
-                      onChange={(e) => setPreferredTime(e.target.value)}
-                      className="w-full rounded-none border border-hairline bg-white/[0.03] px-4 py-3 text-sm text-ink transition-colors focus:border-silver/50 focus:outline-none"
-                    >
-                      {CALL_TIME_SLOTS.map((slot) => (
-                        <option key={slot} value={slot} className="bg-bg text-ink">
-                          {slot}
-                        </option>
-                      ))}
-                    </select>
+                      options={CALL_TIME_SLOTS.map((slot) => ({ label: slot, value: slot }))}
+                      onChange={setPreferredTime}
+                    />
                   </div>
 
                   <div>
