@@ -73,7 +73,7 @@ export async function POST(request: Request) {
     `Preferred Call Time: ${preferredTime}`,
     notes ? `Notes:\n${notes}` : "",
     ``,
-    `Submitted from: https://restraunts.ajaxdigitech.com/`,
+    `Submitted from: https://restaurants.ajaxdigitech.com/`,
   ]
     .filter(Boolean)
     .join("\n");
@@ -99,7 +99,7 @@ export async function POST(request: Request) {
         }
       </table>
       <p style="margin: 24px 0 0; font-size: 11px; color: #9ca3af; letter-spacing: 0.08em; text-transform: uppercase;">
-        Sent from restraunts.ajaxdigitech.com
+        Sent from restaurants.ajaxdigitech.com
       </p>
     </div>
   `;

@@ -40,7 +40,7 @@ export interface RestaurantProject {
 
 export const SITE_CONFIG = {
   brandName: "Ajax Digitech",
-  subdomainUrl: "https://restraunts.ajaxdigitech.com",
+  subdomainUrl: "https://restaurants.ajaxdigitech.com",
   mainSiteUrl: "https://ajaxdigitech.com",
   announcement: "Premium Web Development & Digital Marketing Agency",
   email: "connect@ajaxdigitech.com",

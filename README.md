@@ -1,4 +1,4 @@
-# Ajax Digitech — Restaurants Portfolio (`restraunts.ajaxdigitech.com`)
+# Ajax Digitech — Restaurants Portfolio (`restaurants.ajaxdigitech.com`)
 
 Dedicated one-page restaurant websites portfolio built on the **Ajax Digitech** Dark Minimalism + Metallic Editorial design system (`#050505` obsidian canvas, `Space Grotesk` + `Inter`, sharp `0px` architectural framing, `1px` hairline structural borders, and restrained metallic accents).
 
@@ -21,4 +21,4 @@ npm run dev      # Start local dev server
 npm run build    # Type-check & export static production build into /out
 ```
 
-Because `next.config.ts` enables `output: "export"`, `npm run build` outputs a standalone static site into `out/` ready for Vercel, Cloudflare Pages, Netlify, or static subdomain hosting on `restraunts.ajaxdigitech.com`.
+Because `next.config.ts` enables `output: "export"`, `npm run build` outputs a standalone static site into `out/` ready for Vercel, Cloudflare Pages, Netlify, or static subdomain hosting on `restaurants.ajaxdigitech.com`.

@@ -17,7 +17,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://restraunts.ajaxdigitech.com"),
+  metadataBase: new URL("https://restaurants.ajaxdigitech.com"),
   title: "Ajax Digitech — Restaurant Websites Portfolio | Hospitality Web Studio",
   description:
     "A curated portfolio of high-converting restaurant websites, reservation systems, and direct dining experiences engineered by Ajax Digitech.",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: "Ajax Digitech — Restaurant Websites Portfolio",
     description:
       "Editorial web experiences and reservation-first digital systems crafted exclusively for restaurants and culinary groups.",
-    url: "https://restraunts.ajaxdigitech.com",
+    url: "https://restaurants.ajaxdigitech.com",
     siteName: "Ajax Digitech",
     type: "website",
   },
