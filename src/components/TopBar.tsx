@@ -1,7 +1,30 @@
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { Container } from "./Container";
-import { InstagramIcon, LinkedInIcon } from "./SocialIcons";
 import { SITE_CONFIG } from "@/data/restaurants";
+
+export function BurgerIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Top bun */}
+      <path d="M4 10a8 8 0 0 1 16 0H4z" fill="currentColor" fillOpacity={0.2} />
+      {/* Lettuce / wave */}
+      <path d="M4 13h16" />
+      {/* Patty / cheese */}
+      <path d="M5 16h14" />
+      {/* Bottom bun */}
+      <path d="M6 19h12a2 2 0 0 0 2-2H4a2 2 0 0 0 2 2z" fill="currentColor" fillOpacity={0.2} />
+    </svg>
+  );
+}
 
 export function TopBar() {
   return (
@@ -11,10 +34,11 @@ export function TopBar() {
         className="grid h-full grid-cols-[1fr_auto_1fr] items-center gap-4"
       >
         <div className="justify-self-start">
-          <span className="legal flex items-center gap-2.5 font-bold">
-            <span className="ping-dot" aria-hidden="true" />
-            <span className="hidden lg:inline">{SITE_CONFIG.announcement}</span>
-            <span className="lg:hidden">Hospitality Showcase</span>
+          <span className="legal flex items-center gap-2 font-bold tracking-[0.1em]">
+            <span className="burger-bounce text-bg">
+              <BurgerIcon className="h-3.5 w-3.5" />
+            </span>
+            <span>Premium website for your restaurant</span>
           </span>
         </div>
 
@@ -30,22 +54,11 @@ export function TopBar() {
 
         <div className="flex items-center gap-4 justify-self-end">
           <a
-            href={SITE_CONFIG.socials.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Ajax Digitech on LinkedIn"
-            className="border-b border-transparent pb-0.5 transition-colors hover:border-bg"
+            href={SITE_CONFIG.phoneHref}
+            className="legal flex items-center gap-1.5 font-bold transition-opacity hover:opacity-60"
           >
-            <LinkedInIcon className="h-3.5 w-3.5" />
-          </a>
-          <a
-            href={SITE_CONFIG.socials.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Ajax Digitech on Instagram"
-            className="border-b border-transparent pb-0.5 transition-colors hover:border-bg"
-          >
-            <InstagramIcon className="h-3.5 w-3.5" />
+            <Phone className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+            <span>{SITE_CONFIG.phone}</span>
           </a>
         </div>
       </Container>

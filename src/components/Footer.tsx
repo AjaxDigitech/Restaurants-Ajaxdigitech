@@ -4,29 +4,26 @@ import { Logo } from "./Logo";
 import { InstagramIcon, LinkedInIcon, XIcon } from "./SocialIcons";
 import { SITE_CONFIG } from "@/data/restaurants";
 
-const NAVIGATE_LINKS = [
-  { label: "Restaurant Portfolio", href: "/#portfolio" },
-  { label: "What We Build", href: "/#services" },
-  { label: "Request a Call", href: "/#contact" },
+const SITE_LINKS = [
+  { label: "Work", href: "/#work" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "About", href: "/#about" },
+  { label: "Free Site Review", href: "/#contact" },
+];
+
+const LEGAL_LINKS = [
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms of Service", href: "/terms-of-service" },
 ];
 
-const SERVICE_LINKS = [
-  { label: "Bespoke Restaurant Design", href: "/#services" },
-  { label: "Reservations & Private Dining", href: "/#services" },
-  { label: "Zero-PDF Digital Menus", href: "/#services" },
-  { label: "Commission-Free Ordering", href: "/#services" },
-  { label: "Local Culinary SEO", href: "/#services" },
-];
-
 export function Footer() {
   return (
-    <footer className="hairline-t relative overflow-hidden pt-24 pb-12">
+    <footer className="hairline-t relative overflow-hidden pt-20 pb-12 md:pt-24">
       <div className="bg-orb-left" aria-hidden="true" />
 
       <Container size="wide" className="relative z-10">
-        <div className="grid gap-16 md:grid-cols-[1fr_1fr_1fr_minmax(max-content,1fr)]">
+        <div className="grid gap-12 md:grid-cols-[1.2fr_1fr_1fr_minmax(max-content,1fr)] md:gap-16">
           <div>
             <Link
               href="/"
@@ -36,8 +33,8 @@ export function Footer() {
               <Logo />
             </Link>
             <p className="mt-5 max-w-xs text-sm font-light leading-relaxed text-body">
-              A premium studio building web experiences and digital systems for hospitality brands
-              that intend to lead.
+              Websites that get found and get chosen — built exclusively for restaurants
+              and hospitality groups.
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
@@ -71,9 +68,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="footer-heading text-white">Navigate</h2>
+            <h2 className="footer-heading text-white">Site</h2>
             <ul className="mt-5 space-y-3 text-sm text-body">
-              {NAVIGATE_LINKS.map((link) => (
+              {SITE_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link href={link.href} className="transition-colors hover:text-white">
                     {link.label}
@@ -84,9 +81,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="footer-heading text-white">Services</h2>
+            <h2 className="footer-heading text-white">Legal</h2>
             <ul className="mt-5 space-y-3 text-sm text-body">
-              {SERVICE_LINKS.map((link) => (
+              {LEGAL_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link href={link.href} className="transition-colors hover:text-white">
                     {link.label}
@@ -97,7 +94,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="footer-heading text-white">Get in touch</h2>
+            <h2 className="footer-heading text-white">Contact</h2>
             <div className="mt-5 space-y-3.5 text-sm font-light text-body">
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
@@ -125,13 +122,13 @@ export function Footer() {
               href="/privacy-policy"
               className="legal text-body transition-colors hover:text-white"
             >
-              Privacy Policy
+              Privacy
             </Link>
             <Link
               href="/terms-of-service"
               className="legal text-body transition-colors hover:text-white"
             >
-              Terms of Service
+              Terms
             </Link>
           </div>
         </div>

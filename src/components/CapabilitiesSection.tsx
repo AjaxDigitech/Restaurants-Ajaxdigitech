@@ -1,63 +1,63 @@
 "use client";
 
-import { ArrowUpRight, CalendarCheck, ShoppingBag, UtensilsCrossed } from "lucide-react";
+import { ArrowUpRight, Gauge, PenTool, Rocket } from "lucide-react";
 import { Container } from "./Container";
 import { Reveal } from "./Reveal";
 
-const CORE_SERVICES = [
+const STEPS = [
   {
     index: "01",
-    title: "Bespoke Restaurant Design",
+    title: "Free Site Review & Speed Audit",
     summary:
-      "Custom editorial websites tailored to your dining room, photography, and culinary voice — never recycled templates.",
-    icon: UtensilsCrossed,
+      "We inspect your current restaurant site against Google Core Web Vitals and show where diners drop off before reaching your menu, hours, or booking button.",
+    icon: Gauge,
   },
   {
     index: "02",
-    title: "Reservations & Private Dining",
+    title: "Design, Content & Graphics Handled",
     summary:
-      "Frictionless booking paths with Resy, OpenTable, Tock, or SevenRooms plus dedicated private-event inquiry flows.",
-    icon: CalendarCheck,
+      "We write crisp hospitality copy, prepare clean dish imagery, and structure zero-PDF mobile menus with direct Resy, OpenTable, Tock, or pickup flows.",
+    icon: PenTool,
   },
   {
     index: "03",
-    title: "Zero-PDF Menus & Direct Ordering",
+    title: "Hosting, Launch & Ongoing Care",
     summary:
-      "Fast mobile menus and commission-free pickup ordering designed to keep guest margins on your own domain.",
-    icon: ShoppingBag,
+      "We deploy on fast edge hosting with structured local Restaurant schema so your site opens in a blink and stays effortless for your team to update.",
+    icon: Rocket,
   },
 ];
 
-export function CapabilitiesSection({
-  onSelectCapability,
+export function HowItWorksSection({
+  onSelectStep,
 }: {
-  onSelectCapability?: (title: string) => void;
+  onSelectStep?: (title: string) => void;
 }) {
   const handleSelect = (title: string) => {
-    onSelectCapability?.(title);
+    onSelectStep?.(title);
     const el = document.getElementById("contact");
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section id="services" className="hairline-t py-20 md:py-28">
+    <section id="how-it-works" className="hairline-t py-20 md:py-28">
       <Container size="wide">
         <Reveal>
           <div className="grid gap-14 md:grid-cols-12 md:items-start">
             <div className="md:col-span-5">
-              <p className="eyebrow mb-4">/// What We Build</p>
+              <p className="eyebrow mb-4">/// How It Works</p>
               <h2 className="section-title text-ink">
-                Built for bookings,{" "}
-                <span className="text-gradient-silver">not clutter.</span>
+                Built for speed,{" "}
+                <span className="text-gradient-silver">handled end-to-end.</span>
               </h2>
               <p className="intro mt-5">
-                Every site pairs hospitality art direction with fast mobile menu clarity
-                and direct conversion.
+                You run the kitchen and dining room. We handle hosting, copywriting,
+                graphics, and Core Web Vitals performance.
               </p>
             </div>
 
             <div className="hairline-b md:col-span-7">
-              {CORE_SERVICES.map((item) => {
+              {STEPS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <button

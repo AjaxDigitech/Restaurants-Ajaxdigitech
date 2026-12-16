@@ -2,21 +2,23 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Container } from "./Container";
 import { Logo } from "./Logo";
+import { BurgerIcon } from "./TopBar";
 import { SITE_CONFIG } from "@/data/restaurants";
 
 const NAV_ITEMS = [
-  { index: "01", label: "Portfolio", href: "/#portfolio", sectionId: "portfolio" },
-  { index: "02", label: "Services", href: "/#services", sectionId: "services" },
-  { index: "03", label: "Request a Call", href: "/#contact", sectionId: "contact" },
+  { index: "01", label: "Work", href: "/#work", sectionId: "work" },
+  { index: "02", label: "Pricing", href: "/#pricing", sectionId: "pricing" },
+  { index: "03", label: "How It Works", href: "/#how-it-works", sectionId: "how-it-works" },
+  { index: "04", label: "About", href: "/#about", sectionId: "about" },
 ];
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>("portfolio");
+  const [activeId, setActiveId] = useState<string>("work");
 
   useEffect(() => {
     const onScroll = () => {
@@ -28,7 +30,7 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ["portfolio", "services", "contact"];
+    const sectionIds = ["work", "pricing", "how-it-works", "about", "contact"];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -76,7 +78,7 @@ export function SiteHeader() {
             <Logo />
           </Link>
 
-          <nav className="hidden items-center gap-6 md:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => {
               const isActive = item.sectionId === activeId;
               return (
@@ -94,7 +96,7 @@ export function SiteHeader() {
 
           <div className="hidden md:block">
             <Link href="/#contact" className="btn-premium">
-              <span>Let&apos;s Talk</span>
+              <span>Get a Free Site Review</span>
               <ArrowRight className="btn-arrow h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
             </Link>
           </div>
@@ -127,10 +129,10 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          className="fixed inset-0 z-40 flex flex-col justify-between bg-bg/98 px-6 pt-28 pb-10 backdrop-blur-xl md:hidden"
+          className="fixed inset-0 z-40 flex flex-col justify-between bg-bg/98 px-6 pt-28 pb-10 backdrop-blur-xl md:hidden overflow-y-auto"
         >
           <div className="flex flex-col">
-            <p className="eyebrow mb-6">/// Restaurants Showcase</p>
+            <p className="eyebrow mb-6">/// Menu</p>
             <nav className="flex flex-col" aria-label="Mobile menu links">
               {NAV_ITEMS.map((item) => (
                 <Link
@@ -153,21 +155,29 @@ export function SiteHeader() {
             </nav>
           </div>
 
-          <div className="hairline-t flex flex-col gap-5 pt-6">
+          <div className="hairline-t flex flex-col gap-6 pt-6">
             <Link
               href="/#contact"
               onClick={() => setMenuOpen(false)}
               className="btn-premium w-fit"
             >
-              <span>Let&apos;s Talk</span>
+              <span>Get a Free Site Review</span>
               <ArrowRight className="btn-arrow h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
             </Link>
-            <div className="flex flex-col gap-1.5 text-sm font-light text-body">
-              <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-white">
-                {SITE_CONFIG.email}
+
+            {/* Topbar content in vertical style on mobile */}
+            <div className="flex flex-col gap-2.5 pt-2 text-xs font-light text-body border-t border-hairline">
+              <span className="flex items-center gap-2 pt-2 text-silver font-medium">
+                <BurgerIcon className="h-3.5 w-3.5 text-silver" />
+                <span>Premium website for your restaurant</span>
+              </span>
+              <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-white flex items-center gap-2">
+                <Mail className="h-3.5 w-3.5 text-silver" />
+                <span>{SITE_CONFIG.email}</span>
               </a>
-              <a href={SITE_CONFIG.phoneHref} className="hover:text-white">
-                {SITE_CONFIG.phone}
+              <a href={SITE_CONFIG.phoneHref} className="hover:text-white flex items-center gap-2">
+                <Phone className="h-3.5 w-3.5 text-silver" />
+                <span>{SITE_CONFIG.phone}</span>
               </a>
             </div>
           </div>

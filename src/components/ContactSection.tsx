@@ -95,13 +95,13 @@ export function ContactSection({
         <Reveal>
           <div className="grid gap-14 md:grid-cols-[5fr_7fr] md:items-start">
             <div>
-              <p className="eyebrow mb-4">/// Request A Call</p>
+              <p className="eyebrow mb-4">/// Free Site Review</p>
               <h2 className="section-title text-ink">
-                Schedule a quick call for your restaurant.
+                Get your free restaurant site review.
               </h2>
               <p className="intro mt-5">
-                Share your location and preferred time — we&apos;ll reach out directly to
-                discuss your restaurant&apos;s website.
+                Share your restaurant, city, and preferred time — we&apos;ll audit your
+                speed, menu UX, and booking flow, then reach out directly.
               </p>
 
               <div className="mt-10 space-y-4 text-sm font-light text-body">
@@ -266,7 +266,7 @@ export function ContactSection({
                     disabled={submitting}
                     className="btn-premium disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    <span>{submitting ? "Sending Request..." : "Request a Call"}</span>
+                    <span>{submitting ? "Sending Request..." : "Get My Free Site Review"}</span>
                     <ArrowRight
                       className="btn-arrow h-3.5 w-3.5"
                       strokeWidth={2.5}

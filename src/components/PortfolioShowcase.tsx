@@ -38,7 +38,7 @@ export function PortfolioShowcase({
   };
 
   return (
-    <section id="portfolio" className="hairline-t py-20 md:py-32">
+    <section id="work" className="hairline-t py-20 md:py-32">
       <Container size="wide">
         <Reveal>
           <div className="grid gap-6 md:grid-cols-12 md:items-end">

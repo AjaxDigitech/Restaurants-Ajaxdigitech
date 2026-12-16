@@ -366,6 +366,20 @@
     animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
 
+  .burger-bounce {
+    display: inline-block;
+    animation: burger-float 2.4s ease-in-out infinite;
+  }
+
+  @keyframes burger-float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-2px);
+    }
+  }
+
   .stats-bar {
     background-color: rgba(5, 5, 5, 0.8);
     backdrop-filter: blur(12px);
