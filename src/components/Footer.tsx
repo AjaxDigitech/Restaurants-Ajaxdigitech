@@ -1,23 +1,23 @@
+import Link from "next/link";
 import { Container } from "./Container";
 import { Logo } from "./Logo";
 import { InstagramIcon, LinkedInIcon, XIcon } from "./SocialIcons";
 import { SITE_CONFIG } from "@/data/restaurants";
 
 const NAVIGATE_LINKS = [
-  { label: "Restaurant Portfolio", href: "#portfolio", external: false },
-  { label: "Agency Home", href: SITE_CONFIG.mainSiteUrl, external: true },
-  { label: "Case Studies", href: `${SITE_CONFIG.mainSiteUrl}/case-studies`, external: true },
-  { label: "About", href: `${SITE_CONFIG.mainSiteUrl}/about`, external: true },
-  { label: "Blog", href: `${SITE_CONFIG.mainSiteUrl}/blog`, external: true },
-  { label: "Contact", href: `${SITE_CONFIG.mainSiteUrl}/contact`, external: true },
+  { label: "Restaurant Portfolio", href: "/#portfolio" },
+  { label: "What We Build", href: "/#services" },
+  { label: "Request a Call", href: "/#contact" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms of Service", href: "/terms-of-service" },
 ];
 
 const SERVICE_LINKS = [
-  { label: "Web Development", href: `${SITE_CONFIG.mainSiteUrl}/services/web-development` },
-  { label: "Digital Marketing", href: `${SITE_CONFIG.mainSiteUrl}/services/digital-marketing` },
-  { label: "SEO Optimization", href: `${SITE_CONFIG.mainSiteUrl}/services/seo-optimization` },
-  { label: "Brand Strategy", href: `${SITE_CONFIG.mainSiteUrl}/services/brand-strategy` },
-  { label: "UI/UX Design", href: `${SITE_CONFIG.mainSiteUrl}/services/ui-ux-design` },
+  { label: "Bespoke Restaurant Design", href: "/#services" },
+  { label: "Reservations & Private Dining", href: "/#services" },
+  { label: "Zero-PDF Digital Menus", href: "/#services" },
+  { label: "Commission-Free Ordering", href: "/#services" },
+  { label: "Local Culinary SEO", href: "/#services" },
 ];
 
 export function Footer() {
@@ -28,15 +28,13 @@ export function Footer() {
       <Container size="wide" className="relative z-10">
         <div className="grid gap-16 md:grid-cols-[1fr_1fr_1fr_minmax(max-content,1fr)]">
           <div>
-            <a
-              href={SITE_CONFIG.mainSiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/"
               className="inline-block"
-              aria-label="Ajax Digitech main website"
+              aria-label="Ajax Digitech — Restaurant Websites Portfolio"
             >
               <Logo />
-            </a>
+            </Link>
             <p className="mt-5 max-w-xs text-sm font-light leading-relaxed text-body">
               A premium studio building web experiences and digital systems for hospitality brands
               that intend to lead.
@@ -77,14 +75,9 @@ export function Footer() {
             <ul className="mt-5 space-y-3 text-sm text-body">
               {NAVIGATE_LINKS.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target={link.external ? "_blank" : undefined}
-                    rel={link.external ? "noopener noreferrer" : undefined}
-                    className="transition-colors hover:text-white"
-                  >
+                  <Link href={link.href} className="transition-colors hover:text-white">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -95,14 +88,9 @@ export function Footer() {
             <ul className="mt-5 space-y-3 text-sm text-body">
               {SERVICE_LINKS.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-white"
-                  >
+                  <Link href={link.href} className="transition-colors hover:text-white">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -133,22 +121,18 @@ export function Footer() {
             © 2026 Ajax Digitech. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <a
-              href={`${SITE_CONFIG.mainSiteUrl}/privacy-policy`}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/privacy-policy"
               className="legal text-body transition-colors hover:text-white"
             >
               Privacy Policy
-            </a>
-            <a
-              href={`${SITE_CONFIG.mainSiteUrl}/terms-of-service`}
-              target="_blank"
-              rel="noopener noreferrer"
+            </Link>
+            <Link
+              href="/terms-of-service"
               className="legal text-body transition-colors hover:text-white"
             >
               Terms of Service
-            </a>
+            </Link>
           </div>
         </div>
       </Container>

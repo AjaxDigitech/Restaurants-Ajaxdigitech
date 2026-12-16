@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "./Container";
 import { Logo } from "./Logo";
 import { SITE_CONFIG } from "@/data/restaurants";
 
 const NAV_ITEMS = [
-  { index: "01", label: "Portfolio", href: "#portfolio", external: false },
-  { index: "02", label: "Services", href: "#services", external: false },
-  { index: "03", label: "Main Site", href: SITE_CONFIG.mainSiteUrl, external: true },
+  { index: "01", label: "Portfolio", href: "/#portfolio", sectionId: "portfolio" },
+  { index: "02", label: "Services", href: "/#services", sectionId: "services" },
+  { index: "03", label: "Request a Call", href: "/#contact", sectionId: "contact" },
 ];
 
 export function SiteHeader() {
@@ -66,41 +67,36 @@ export function SiteHeader() {
     <>
       <header className="site-header enter-header py-6" data-scrolled={scrolled ? "true" : "false"}>
         <Container size="wide" className="flex items-center justify-between">
-          <a
-            href="#top"
+          <Link
+            href="/"
             className="logo-link relative inline-flex items-center"
             aria-label="Ajax Digitech — Restaurant Websites Portfolio"
           >
             <span className="logo-glow" aria-hidden="true" />
             <Logo />
-          </a>
+          </Link>
 
           <nav className="hidden items-center gap-6 md:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => {
-              const isActive = !item.external && item.href === `#${activeId}`;
+              const isActive = item.sectionId === activeId;
               return (
-                <a
+                <Link
                   key={item.label}
                   href={item.href}
                   data-active={isActive ? "true" : "false"}
-                  target={item.external ? "_blank" : undefined}
-                  rel={item.external ? "noopener noreferrer" : undefined}
                   className="nav-link inline-flex items-center gap-1"
                 >
                   <span>{item.label}</span>
-                  {item.external && (
-                    <ArrowUpRight className="h-3 w-3 opacity-70" strokeWidth={1.75} aria-hidden="true" />
-                  )}
-                </a>
+                </Link>
               );
             })}
           </nav>
 
           <div className="hidden md:block">
-            <a href="#contact" className="btn-premium">
+            <Link href="/#contact" className="btn-premium">
               <span>Let&apos;s Talk</span>
               <ArrowRight className="btn-arrow h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
-            </a>
+            </Link>
           </div>
 
           <button
@@ -137,11 +133,9 @@ export function SiteHeader() {
             <p className="eyebrow mb-6">/// Restaurants Showcase</p>
             <nav className="flex flex-col" aria-label="Mobile menu links">
               {NAV_ITEMS.map((item) => (
-                <a
+                <Link
                   key={item.label}
                   href={item.href}
-                  target={item.external ? "_blank" : undefined}
-                  rel={item.external ? "noopener noreferrer" : undefined}
                   onClick={() => setMenuOpen(false)}
                   className="hairline-t flex items-center justify-between py-5 text-ink transition-colors hover:text-white"
                 >
@@ -154,20 +148,20 @@ export function SiteHeader() {
                     </span>
                   </div>
                   <ArrowUpRight className="h-5 w-5 text-silver" strokeWidth={1.5} aria-hidden="true" />
-                </a>
+                </Link>
               ))}
             </nav>
           </div>
 
           <div className="hairline-t flex flex-col gap-5 pt-6">
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               onClick={() => setMenuOpen(false)}
               className="btn-premium w-fit"
             >
               <span>Let&apos;s Talk</span>
               <ArrowRight className="btn-arrow h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
-            </a>
+            </Link>
             <div className="flex flex-col gap-1.5 text-sm font-light text-body">
               <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-white">
                 {SITE_CONFIG.email}
